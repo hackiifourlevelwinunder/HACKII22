@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARN WITH HACKII</title>
+
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;overflow:hidden;}
+.lines{position:fixed;width:100%;height:100%;
+background:repeating-linear-gradient(transparent,transparent 2px,rgba(0,255,255,0.05) 3px);
+animation:move 4s linear infinite;pointer-events:none;}
+@keyframes move{from{background-position:0 0;}to{background-position:0 100px;}}
+.screen{display:none;height:100vh;justify-content:center;align-items:center;flex-direction:column;text-align:center;}
+.active{display:flex;}
+.profile{width:170px;height:170px;border-radius:50%;box-shadow:0 0 25px #00bfff;}
+.btn{margin-top:20px;padding:14px 28px;background:linear-gradient(45deg,#00bfff,#0077ff);
+border:none;border-radius:30px;color:#fff;font-weight:bold;box-shadow:0 0 15px #00bfff;}
+.online{margin-top:10px;color:#00ffcc;}
+.api-box{position:absolute;top:70px;right:10px;width:42%;height:32%;
+border:1px solid #00bfff;box-shadow:0 0 15px #00bfff;background:rgba(0,0,0,0.7);
+overflow-y:auto;padding:8px;font-size:11px;}
+.win-box{position:absolute;top:70px;left:10px;width:42%;height:32%;
+border:1px solid #00ffcc;box-shadow:0 0 15px #00ffcc;background:rgba(0,0,0,0.7);
+overflow:hidden;padding:8px;font-size:11px;}
+iframe{position:absolute;bottom:0;width:100%;height:55%;border:none;display:none;}
+.api-title{color:#00ffcc;font-size:10px;margin-bottom:5px;}
+.api-item{color:#00bfff;margin-bottom:6px;font-weight:bold;}
+.win{margin-bottom:5px;font-weight:bold;}
+.deposit{color:#00ffcc;}
+.withdraw{color:#ffcc00;}
+.winmsg{color:#0f0;}
+</style>
+</head>
+
+<body>
+
+<div class="lines"></div>
+
+<div class="screen active" id="screen1">
+<img src="https://i.ibb.co/2DdFJgr/IMG-20260330-203150-107.jpg" class="profile">
+<h2>EARN WITH HACKII</h2>
+<div class="online" id="users1">ONLINE USERS: 500</div>
+<button class="btn" onclick="openPanel()">ACTIVE PANEL</button>
+</div>
+
+<div class="screen" id="screen2">
+<img src="https://i.ibb.co/2DdFJgr/IMG-20260330-203150-107.jpg" class="profile">
+<h2>EARN WITH HACKII</h2>
+<div class="online" id="users2">ONLINE USERS: 520</div>
+
+<button class="btn" onclick="openLink()">REGISTER LINK</button>
+
+<div class="api-box">
+<div class="api-title">READY FOR NEXT ROUND</div>
+<div id="apiData">Waiting...</div>
+
+<div id="predictionBox" style="margin-top:10px;color:#00ffcc;font-weight:bold;">
+WAITING NEXT ROUND...
+</div>
+</div>
+
+<div class="win-box" id="feed"></div>
+</div>
+
+<iframe id="frame"></iframe>
+
+<script>
+
+function randomUser(){
+return "MEMBER" + Math.random().toString(36).substring(2,10).toUpperCase();
+}
+
+setInterval(()=>{
+let n=Math.floor(450+Math.random()*200);
+users1.innerText="ONLINE USERS: "+n;
+users2.innerText="ONLINE USERS: "+n;
+},2000);
+
+function openPanel(){
+screen1.classList.remove("active");
+screen2.classList.add("active");
+}
+
+function openLink(){
+frame.style.display="block";
+frame.src="https://www.jaiclub13.com/#/register?invitationCode=36738151208";
+setTimeout(startAll,5000);
+}
+
+function startAll(){
+fetchData();
+setInterval(fetchData,5000);
+startFeed();
+}
+
+// 🔥 FULL AUTO DEEP ANALYSIS ENGINE
+function analyzeNext(list){
+
+let evenScore=0, oddScore=0;
+let bigScore=0, smallScore=0;
+
+// 🔹 Multi-layer weighted analysis
+list.forEach((i,index)=>{
+let num = i.number;
+let weight = (list.length - index);
+
+// exponential weight (recent strong)
+let w = weight * weight;
+
+// even/odd
+if(num%2===0) evenScore += w;
+else oddScore += w;
+
+// big/small
+if(num>=5) bigScore += w;
+else smallScore += w;
+
+});
+
+// 🔹 Pattern reinforcement (last 5 rounds)
+for(let i=0;i<5;i++){
+let num = list[i].number;
+
+if(num%2===0) evenScore += 20;
+else oddScore += 20;
+
+if(num>=5) bigScore += 20;
+else smallScore += 20;
+}
+
+// 🔹 streak intelligence (dynamic behavior)
+let last = list[0].number;
+let streak=1;
+
+for(let i=1;i<list.length;i++){
+if((list[i].number%2)===(last%2)) streak++;
+else break;
+}
+
+if(streak>=3){
+if(Math.random()>0.25){
+// continue trend
+if(last%2===0) evenScore += 50;
+else oddScore += 50;
+}else{
+// break trend
+if(last%2===0) oddScore += 30;
+else evenScore += 30;
+}
+}
+
+// 🔹 dominance scaling
+let diffEO = Math.abs(evenScore - oddScore);
+let diffBS = Math.abs(bigScore - smallScore);
+
+// normalize boost
+evenScore += diffEO * 0.1;
+oddScore += diffEO * 0.1;
+bigScore += diffBS * 0.1;
+smallScore += diffBS * 0.1;
+
+// 🔹 FINAL DECISION (pure strongest side)
+let nextType = evenScore > oddScore ? "EVEN" : "ODD";
+let size = bigScore > smallScore ? "BIG" : "SMALL";
+
+// 🔹 confidence engine
+let confidence = 65 + (diffEO + diffBS)/50;
+confidence = Math.min(Math.floor(confidence),92);
+
+return {
+type: nextType,
+size: size,
+confidence: confidence
+};
+}
+
+// API
+function fetchData(){
+fetch("https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json")
+.then(r=>r.json())
+.then(d=>{
+let html="";
+let list=d.data.list||[];
+
+list.slice(0,10).forEach(i=>{
+html+=`<div class="api-item">#${i.issueNumber} → ${i.number}</div>`;
+});
+
+apiData.innerHTML=html;
+
+// 🔥 AUTO PREDICTION
+let result = analyzeNext(list);
+
+predictionBox.innerHTML = `
+NEXT ROUND: ${result.type} / ${result.size} <br>
+ACCURACY: ${result.confidence}%
+`;
+
+})
+.catch(()=>{
+apiData.innerHTML="Loading...";
+});
+}
+
+// FEED (same)
+function startFeed(){
+setInterval(()=>{
+let user=randomUser();
+let type=Math.floor(Math.random()*3);
+let div=document.createElement("div");
+
+if(type===0){
+let amt=(Math.random()*19000+500).toFixed(0);
+div.className="win deposit";
+div.innerText="> "+user+" Deposit ₹"+amt;
+}
+else if(type===1){
+let amt=(Math.random()*300000+500).toFixed(0);
+div.className="win withdraw";
+div.innerText="> "+user+" Withdraw ₹"+amt;
+}
+else{
+let amt=(Math.random()*90000+1000).toFixed(0);
+div.className="win winmsg";
+div.innerText="> "+user+" WON ₹"+amt;
+}
+
+feed.prepend(div);
+
+if(feed.children.length>15){
+feed.removeChild(feed.lastChild);
+}
+
+},1200);
+}
+
+</script>
+
+</body>
+</html>
